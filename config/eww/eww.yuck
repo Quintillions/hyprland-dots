@@ -19,20 +19,23 @@
 ;; ---------- shared pieces ---------------------------------------------------
 
 (defwidget rule []
-  (image :class "rule" :path "${EWW_CONFIG_DIR}/assets/divider.svg" :image-width 240 :image-height 16))
+  (image :class "rule" :path "${EWW_CONFIG_DIR}/assets/divider.svg" :image-width 280 :image-height 22))
 
 (defwidget heading [text]
-  (label :class "heading" :text "❦  ${text}  ❦"))
+  (label :class "heading" :text "${text}"))
 
 (defwidget framed [?class]
   ;; GTK3 never paints a CSS background on an overlay, so the frame class lives on the inner box.
+  ;; The frame box has a 22px margin top and bottom so the crest cartouches can straddle its border.
   (overlay
     (box :class "frame ${class}" :orientation "v" :space-evenly false
       (children))
-    (image :class "corner" :halign "start" :valign "start" :path "${EWW_CONFIG_DIR}/assets/corner-tl.svg" :image-width 64 :image-height 64)
-    (image :class "corner" :halign "end"   :valign "start" :path "${EWW_CONFIG_DIR}/assets/corner-tr.svg" :image-width 64 :image-height 64)
-    (image :class "corner" :halign "start" :valign "end"   :path "${EWW_CONFIG_DIR}/assets/corner-bl.svg" :image-width 64 :image-height 64)
-    (image :class "corner" :halign "end"   :valign "end"   :path "${EWW_CONFIG_DIR}/assets/corner-br.svg" :image-width 64 :image-height 64)))
+    (image :class "corner corner-top"    :halign "start" :valign "start" :path "${EWW_CONFIG_DIR}/assets/corner-tl.svg" :image-width 78 :image-height 78)
+    (image :class "corner corner-top"    :halign "end"   :valign "start" :path "${EWW_CONFIG_DIR}/assets/corner-tr.svg" :image-width 78 :image-height 78)
+    (image :class "corner corner-bottom" :halign "start" :valign "end"   :path "${EWW_CONFIG_DIR}/assets/corner-bl.svg" :image-width 78 :image-height 78)
+    (image :class "corner corner-bottom" :halign "end"   :valign "end"   :path "${EWW_CONFIG_DIR}/assets/corner-br.svg" :image-width 78 :image-height 78)
+    (image :halign "center" :valign "start" :path "${EWW_CONFIG_DIR}/assets/crest-top.svg"    :image-width 200 :image-height 45)
+    (image :halign "center" :valign "end"   :path "${EWW_CONFIG_DIR}/assets/crest-bottom.svg" :image-width 200 :image-height 45)))
 
 (defwidget reading [name value]
   (box :class "reading" :orientation "h" :space-evenly false
@@ -46,7 +49,7 @@
     (box :class "tabula-body" :orientation "v" :space-evenly false :spacing 6
       (image :class "emblem" :halign "center"
              :path {dates.daypart == "sol" ? "${EWW_CONFIG_DIR}/assets/emblem-sol.svg" : "${EWW_CONFIG_DIR}/assets/emblem-luna-${moon.idx}.svg"}
-             :image-width 150 :image-height 150)
+             :image-width 188 :image-height 188)
       (label :class "horologium" :text "${dates.time}")
       (label :class "dies" :text "${dates.dies}")
       (label :class "datum" :text "${dates.datum}")
@@ -82,7 +85,7 @@
   :stacking "overlay"
   :focusable "none"
   :namespace "hexenwald-tabula"
-  :geometry (geometry :x "12px" :y "52px" :width "340px" :height "92%" :anchor "top right")
+  :geometry (geometry :x "12px" :y "34px" :width "340px" :height "92%" :anchor "top right")
   (tabula))
 
 ;; ---------- MEMENTO MORI ----------------------------------------------------
@@ -98,7 +101,7 @@
 (defwidget memento []
   (framed :class "memento"
     (box :class "memento-body" :orientation "v" :space-evenly false :spacing 8
-      (image :class "hourglass" :halign "center" :path "${EWW_CONFIG_DIR}/assets/hourglass.svg" :image-width 150 :image-height 136)
+      (image :class "hourglass" :halign "center" :path "${EWW_CONFIG_DIR}/assets/hourglass.svg" :image-width 188 :image-height 172)
       (heading :text "MEMENTO MORI")
       (label :class "sub" :text "TEMPUS FUGIT")
       (rule)

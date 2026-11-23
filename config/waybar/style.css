@@ -24,18 +24,18 @@
 
 window#waybar { background: transparent; color: @pergament; }
 
-/* The three islands share the Tabula Obscura frame: bronze rule, inner hairline, leaf-diamond corners. */
+/* The three islands share the Tabula Obscura frame: bronze rule, a bead rail just inside it, engraved corners.
+   Layers are listed top-first: four corner pieces, then the top and bottom bead rails. */
 .modules-left, .modules-center, .modules-right {
   background-color: @kohle;
   background-image: url("assets/bar-corner-tl.svg"), url("assets/bar-corner-tr.svg"),
-                    url("assets/bar-corner-bl.svg"), url("assets/bar-corner-br.svg");
-  background-position: left top, right top, left bottom, right bottom;
-  background-repeat: no-repeat;
-  background-size: 16px 16px;
+                    url("assets/bar-corner-bl.svg"), url("assets/bar-corner-br.svg"),
+                    url("assets/bar-rail-top.svg"), url("assets/bar-rail-bottom.svg");
+  background-position: left top, right top, left bottom, right bottom, 0 0, 0 100%;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat-x, repeat-x;
+  background-size: 30px 30px, 30px 30px, 30px 30px, 30px 30px, 12px 8px, 12px 8px;
   border: 1px solid @bronze;
-  /* GTK paints inset shadows in the order listed (CSS paints the first on top): band first, gap second. */
-  box-shadow: inset 0 0 0 4px rgba(146, 123, 79, 0.45), inset 0 0 0 3px @kohle;
-  padding: 0 16px;
+  padding: 0 24px;
 }
 
 /* Workspaces: Elder Futhark, large */
@@ -86,7 +86,9 @@ window#waybar { background: transparent; color: @pergament; }
 #pulseaudio.muted, #network.disconnected { color: @nebel; }
 #battery.warning { color: @bronze; }
 #battery.critical { color: @rost; }
-#custom-dnd { color: @mondlicht; background: @tanne; }
+#custom-dnd.off { color: @nebel; }
+#custom-dnd.on  { color: @mondlicht; background: @tanne; }
+#custom-dnd:hover { color: @mondlicht; }
 #custom-minimized { color: @bronze; }
 #custom-minimized:hover { color: @mondlicht; }
 

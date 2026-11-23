@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Toggle Mako's do-not-disturb mode. Uses -a/-r instead of `makoctl mode -t`, which older Mako lacks.
+if makoctl mode 2>/dev/null | grep -qx 'do-not-disturb'; then
+    makoctl mode -r do-not-disturb >/dev/null
+else
+    makoctl mode -a do-not-disturb >/dev/null
+fi
+pkill -RTMIN+8 waybar 2>/dev/null   # refresh the bar module immediately (signal 8 in config.jsonc)
+exit 0

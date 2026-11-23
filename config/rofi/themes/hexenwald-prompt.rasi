@@ -1,5 +1,5 @@
-/* Single-line text prompt (task add/edit): no list, just the input. */
+/* Single-line text prompt (task add/edit). NOTE: listview must stay in `children`, otherwise Rofi
+   segfaults; it is simply collapsed to zero lines instead. */
 @import "hexenwald"
-window   { width: 460px; }
-mainbox  { children: [ inputbar ]; padding: 14px 16px; }
-listview { enabled: false; }
+body     { children: [ inputbar, listview ]; padding: 14px 20px 10px 20px; }
+listview { expand: false; lines: 0; padding: 0; margin: 0; spacing: 0; }

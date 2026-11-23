@@ -2,7 +2,7 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 44,
+  "height": 46,
   "margin-top": 6,
   "margin-left": 12,
   "margin-right": 12,
@@ -41,8 +41,9 @@
   "custom/dnd": {
     "exec": "$HOME/.config/hexenwald/bin/dnd-status",
     "return-type": "json",
-    "interval": 2,
-    "on-click": "makoctl mode -t do-not-disturb"
+    "interval": 5,
+    "signal": 8,
+    "on-click": "$HOME/.config/hexenwald/bin/dnd-toggle"
   },
 
   "cpu": { "format": "PROC {usage}%", "interval": 5 },

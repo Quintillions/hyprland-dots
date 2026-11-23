@@ -12,20 +12,24 @@ $mondlicht: #D5D4C3;
 * { all: unset; font-family: "IM Fell English", "Noto Serif", serif; }
 
 .frame {
+  margin: 22px 0;
   background-color: $kohle;
   border: 1px solid $bronze;
-  box-shadow: inset 0 0 0 4px $kohle, inset 0 0 0 5px rgba($bronze, 0.45);
+  /* GTK paints inset shadows in the order listed: band first, gap second -> bronze hairline 4px inside */
+  box-shadow: inset 0 0 0 5px rgba($bronze, 0.45), inset 0 0 0 4px $kohle;
   color: $pergament;
 }
+.corner-top { margin-top: 22px; }
+.corner-bottom { margin-bottom: 22px; }
 .corner { opacity: 0.95; }
-.tabula-body, .memento-body { padding: 28px 30px; }
+.tabula-body, .memento-body { padding: 40px 30px 40px 30px; }
 
 .horologium { font-size: 34px; color: $mondlicht; margin-top: 4px; }
 .dies       { font-size: 15px; letter-spacing: 3px; color: $pergament; }
 .datum      { font-size: 13px; letter-spacing: 2px; color: $nebel; }
 .luna       { font-size: 12px; letter-spacing: 2px; color: $nebel; margin-bottom: 4px; }
 
-.heading { font-size: 15px; letter-spacing: 3px; color: $pergament; margin-top: 4px; }
+.heading { font-size: 15px; letter-spacing: 4px; color: $pergament; margin-top: 2px; }
 .sub     { font-size: 11px; letter-spacing: 2px; color: $nebel; }
 .track   { font-size: 16px; color: $mondlicht; margin-top: 6px; }
 .artist  { font-size: 13px; color: $nebel; }

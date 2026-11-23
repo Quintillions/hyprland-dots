@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Waybar helper: shows QUIES while Mako is in do-not-disturb mode, nothing otherwise.
+# Waybar helper: always visible so it can be clicked. QUIES is dim when notifications are on, filled when
+# Mako is in do-not-disturb mode (urgent notifications still break through).
 if makoctl mode 2>/dev/null | grep -qx 'do-not-disturb'; then
-    printf '{"text":"QUIES","class":"on","tooltip":"Do not disturb is on"}\n'
+    printf '{"text":"QUIES","class":"on","tooltip":"Do not disturb: ON (click to turn off)"}\n'
 else
-    printf '{"text":""}\n'
+    printf '{"text":"QUIES","class":"off","tooltip":"Do not disturb: off (click to silence notifications)"}\n'
 fi

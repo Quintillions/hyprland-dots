@@ -1,4 +1,6 @@
-/* WALPURGISNACHT: HEXENWALD — Rofi */
+/* WALPURGISNACHT: HEXENWALD — Rofi
+   Engraved header and footer banners (assets/header.png, footer.png) carry the frame corners and the
+   crest; the side rules come from the window border. Only the nine palette colours are used. */
 * {
     tiefwald:   #111713;
     moos:       #26372B;
@@ -17,44 +19,63 @@
 
 window {
     location:         center;
-    width:            460px;
+    width:            456px;
     background-color: @kohle;
-    border:           2px solid;
+    border:           1px solid;
     border-color:     @bronze;
-    border-radius:    2px;
+    border-radius:    0;
     padding:          0;
 }
 
 mainbox {
-    spacing:  10px;
-    padding:  18px 20px 20px 20px;
-    children: [ header, inputbar, listview, message ];
+    spacing:  0;
+    padding:  0;
+    children: [ header, body, footer ];
 }
 
+/* The banners are images; a 1px-font textbox plus vertical padding gives them their height. */
 header {
     expand:           false;
-    padding:          0 0 8px 0;
-    border:           0 0 1px 0;
-    border-color:     @bronze;
+    background-image: url("~/.config/rofi/assets/header.png", width);
+    children:         [ banner-space ];
 }
-textbox-banner {
-    str:              "ᚠ  ᚢ  ᚦ  ᚨ  ᛉ";
-    font:             "Noto Sans Runic 14";
-    horizontal-align: 0.5;
-    text-color:       @bronze;
+footer {
+    expand:           false;
+    background-image: url("~/.config/rofi/assets/footer.png", width);
+    children:         [ footer-space ];
 }
-header { children: [ textbox-banner ]; }
+banner-space, footer-space {
+    expand: false;
+    str:    "";
+    font:   "Sans 1";
+}
+banner-space { padding: 31px 0; }
+footer-space { padding: 19px 0; }
+
+body {
+    expand:   true;
+    spacing:  12px;
+    padding:  10px 20px 6px 20px;
+    children: [ inputbar, listview, message ];
+}
 
 inputbar {
     spacing:          10px;
-    padding:          8px 10px;
+    padding:          8px 12px;
     background-color: @tiefwald;
-    border:           1px solid;
-    border-color:     @moos;
-    children:         [ prompt, entry ];
+    border:           0 0 1px 0;
+    border-color:     @bronze;
+    children:         [ icon-moon, prompt, entry ];
 }
-prompt  { text-color: @bronze; }
+icon-moon {
+    expand:           false;
+    filename:         "~/.config/rofi/assets/moon.png";
+    size:             18px;
+    vertical-align:   0.5;
+}
+prompt  { expand: false; text-color: @bronze; }
 entry   {
+    expand:            true;
     placeholder:       "Quaere…";
     placeholder-color: @nebel;
     text-color:        @mondlicht;
@@ -65,14 +86,14 @@ listview {
     columns:      1;
     fixed-height: false;
     scrollbar:    false;
-    spacing:      2px;
+    spacing:      0;
     border:       0;
 }
 
 element {
-    padding:          7px 10px;
-    border:           0 0 0 3px;
-    border-color:     transparent;
+    padding:          8px 12px;
+    border:           0 0 1px 3px;
+    border-color:     @moos;
     background-color: transparent;
     text-color:       @pergament;
 }
@@ -81,8 +102,7 @@ element selected.normal, element selected.active, element selected.urgent {
     text-color:       @mondlicht;
     border-color:     @bronze;
 }
-element alternate.normal { background-color: transparent; }
 element-text { background-color: transparent; text-color: inherit; }
 
-message  { padding: 6px 4px 0 4px; }
+message  { padding: 4px 4px 0 4px; }
 textbox  { text-color: @nebel; }

@@ -41,7 +41,7 @@ border-color=#C4705A
 border-size=3
 default-timeout=0
 
-# Toggle with: makoctl mode -t do-not-disturb  (the bar shows QUIES while it is on)
+# Toggle with the QUIES button in the bar (bin/dnd-toggle); it is filled while do-not-disturb is on.
 [mode=do-not-disturb]
 invisible=1
 
