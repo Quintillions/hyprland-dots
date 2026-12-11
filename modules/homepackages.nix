@@ -14,8 +14,7 @@
     calibre
     vscode
     vlc
-    deadlock-mod-manager
-
+    
     # Communication
     teams-for-linux
     zoom-us

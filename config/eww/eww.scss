@@ -19,6 +19,9 @@ $mondlicht: #D5D4C3;
   box-shadow: inset 0 0 0 5px rgba($bronze, 0.45), inset 0 0 0 4px $kohle;
   color: $pergament;
 }
+.crest-top    { margin-top: 12px; }  
+.crest-bottom { margin-bottom: 12px; } 
+
 .corner-top { margin-top: 22px; }
 .corner-bottom { margin-bottom: 22px; }
 .corner { opacity: 0.95; }
@@ -52,7 +55,8 @@ $mondlicht: #D5D4C3;
 .session   { font-size: 13px; letter-spacing: 3px; color: $nebel; }
 .countdown { font-size: 54px; color: $mondlicht; }
 
-.tasklist { min-height: 150px; }
+.tasklist { min-height: 150px;}
+.tasklist box { padding: 8px 12px; }
 .task { padding: 3px 4px; }
 .task-text label { font-size: 14px; color: $pergament; }
 .task.done .task-text label { color: $nebel; text-decoration: line-through; }

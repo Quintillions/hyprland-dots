@@ -32,11 +32,17 @@
         pavucontrol
         gsmartcontrol
         smartmontools
+    
+        
 
-        # cloudflare-warp and flatpak are installed by services.cloudflare-warp / services.flatpak.
 
+        # ─────────────────────────────
+        
+        flatpak
         vesktop
         jdk21_headless
+        mangohud
+        discord
       ];
     };
 }

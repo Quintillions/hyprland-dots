@@ -17,10 +17,21 @@
   ];
   programs.steam = {
     enable = true;
+    gamescopeSession.enable = true;
     extraCompatPackages = with pkgs; [
       proton-ge-bin
     ];
+
+    # package = pkgs.steam.override {
+    #   extraArgs = "-pipewire";
+    # };
   };
+
+  programs.gamescope = {
+    enable = true;
+    capSysNice = false;
+  };
+
 
   programs.gamemode.enable = true;
   
@@ -82,9 +93,7 @@
       };
 
     };
-
-    cloudflare-warp.enable = true;
-
+    
     flatpak.enable = true;
 
 
@@ -110,7 +119,6 @@ programs.appimage.package = pkgs.appimage-run.override
     pkgs.icu
     pkgs.libxcrypt-legacy
     pkgs.python312
-    pkgs.python312Packages.torch
     pkgs.pipewire
     pkgs.pulseaudio
     pkgs.libpulseaudio   # Required for PulseAudio API/client hooks

@@ -34,8 +34,9 @@
     (image :class "corner corner-top"    :halign "end"   :valign "start" :path "${EWW_CONFIG_DIR}/assets/corner-tr.svg" :image-width 78 :image-height 78)
     (image :class "corner corner-bottom" :halign "start" :valign "end"   :path "${EWW_CONFIG_DIR}/assets/corner-bl.svg" :image-width 78 :image-height 78)
     (image :class "corner corner-bottom" :halign "end"   :valign "end"   :path "${EWW_CONFIG_DIR}/assets/corner-br.svg" :image-width 78 :image-height 78)
-    (image :halign "center" :valign "start" :path "${EWW_CONFIG_DIR}/assets/crest-top.svg"    :image-width 200 :image-height 45)
-    (image :halign "center" :valign "end"   :path "${EWW_CONFIG_DIR}/assets/crest-bottom.svg" :image-width 200 :image-height 45)))
+    (image :class "crest-top"    :halign "center" :valign "start" :path "${EWW_CONFIG_DIR}/assets/crest-top.svg"    :image-width 200 :image-height 45)
+    (image :class "crest-bottom" :halign "center" :valign "end"   :path "${EWW_CONFIG_DIR}/assets/crest-bottom.svg" :image-width 200 :image-height 45)))
+
 
 (defwidget reading [name value]
   (box :class "reading" :orientation "h" :space-evenly false
@@ -121,7 +122,7 @@
           (for t in tasks
             (task-row :id {t.id} :text {t.text} :done {t.done}))))
       (box :class "transport" :orientation "h" :halign "center" :space-evenly false :spacing 12
-        (button :class "tbtn" :onclick "$HOME/.config/hexenwald/bin/tasks prompt-add" "NOVA NOTA")
+        (button :class "tbtn" :onclick "$HOME/.config/hexenwald/bin/tasks prompt-add &" "NOVA NOTA")
         (button :class "tbtn" :onclick "$HOME/.config/hexenwald/bin/tasks clear-done" "PURGA")))))
 
 (defwindow memento

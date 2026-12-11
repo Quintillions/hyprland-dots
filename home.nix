@@ -11,8 +11,11 @@
         # ./modules/mime.nix
     ];
     
-    home.file.".config/hypr".source = ./config/hypr;
-    home.file.".config/wallust/templates".source = ./config/wallust/templates;
+    xdg.configFile = {
+        "hypr".source = ./config/hypr;
+        "wallust/templates".source = ./config/wallust/templates;
+
+    };
 
     home.username = "quin";
     home.homeDirectory = "/home/quin";

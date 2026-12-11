@@ -46,14 +46,14 @@ window#waybar { background: transparent; color: @pergament; }
   color: @nebel;
   background: transparent;
   font-family: "Noto Sans Runic", "Junicode", serif;
-  font-size: 26px;
+  font-size: 14px;
   box-shadow: none;
   text-shadow: none;
 }
 /* The glyph lives in a label child; the global * rule sets that label's size, so size it explicitly. */
 #workspaces button label {
   font-family: "Noto Sans Runic", "Junicode", serif;
-  font-size: 26px;
+  font-size: 14px;
   padding: 0;
 }
 #workspaces button:hover { background: @moos; color: @mondlicht; box-shadow: none; text-shadow: none; }
@@ -87,7 +87,7 @@ window#waybar { background: transparent; color: @pergament; }
 #battery.warning { color: @bronze; }
 #battery.critical { color: @rost; }
 #custom-dnd.off { color: @nebel; }
-#custom-dnd.on  { color: @mondlicht; background: @tanne; }
+#custom-dnd.on  { color: @mondlicht;}
 #custom-dnd:hover { color: @mondlicht; }
 #custom-minimized { color: @bronze; }
 #custom-minimized:hover { color: @mondlicht; }
